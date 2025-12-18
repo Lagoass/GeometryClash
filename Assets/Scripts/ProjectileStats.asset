@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 379c97479e6f81c418ae8111adee3b0e, type: 3}
   m_Name: ProjectileStats
   m_EditorClassIdentifier: 
-  BaseSpeed: 5
+  BaseSpeed: 17
   BaseDamage: 1
   BaseRateOfFire: 0
-  BaseDeviation: 100
-  BaseAmount: 49
-  speed: 5
+  BaseDeviation: 0
+  BaseAmount: 1
+  speed: 17
   damage: 1
   rateOfFire: 0
-  deviation: 100
-  amount: 49
+  deviation: 0
+  amount: 1

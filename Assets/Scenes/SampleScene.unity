@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefab: {fileID: 4007852728712127833, guid: a7a2288212145844286770bb93e72420, type: 3}
-  poolSize: 3
+  poolSize: 5000
 --- !u!1 &455510734
 GameObject:
   m_ObjectHideFlags: 0

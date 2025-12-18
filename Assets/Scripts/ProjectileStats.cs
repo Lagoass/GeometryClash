@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ProjectileStats", menuName = "Scriptable Objects/ProjectileStats")]
 public class ProjectileStats : ScriptableObject
 {
-    [Range(0, 20)]
+    [Range(1, 100)]
     public float BaseSpeed;
     [Range(1, 10)]
     public float BaseDamage;
