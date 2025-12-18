@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 379c97479e6f81c418ae8111adee3b0e, type: 3}
+  m_Name: ProjectileStats
+  m_EditorClassIdentifier: 
+  BaseSpeed: 5
+  BaseDamage: 1
+  BaseRateOfFire: 0
+  BaseDeviation: 100
+  BaseAmount: 49
+  speed: 5
+  damage: 1
+  rateOfFire: 0
+  deviation: 100
+  amount: 49
