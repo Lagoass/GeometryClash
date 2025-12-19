@@ -3,7 +3,9 @@ using UnityEngine;
 public class PlayerShoot : MonoBehaviour
 {
     [Header("Referências Globais")]
+    // Ponto de saida dos projéteis
     public Transform firePoint;
+    // Referência para a câmera principal, usada para converter a posição do mouse
     private Camera mainCam;
 
     [Header("Arma Principal")]
@@ -14,6 +16,7 @@ public class PlayerShoot : MonoBehaviour
     public GrenadeStats grenadeStats;
     public GameObject grenadePrefab;
 
+    // Timers para controlar a cadência de tiro e o cooldown da granada
     private Stopwatch fireTimer;
     private Stopwatch grenadeTimer;
 

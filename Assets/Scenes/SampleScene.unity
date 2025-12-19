@@ -663,8 +663,8 @@ MonoBehaviour:
   spiralDuration: 3
   spiralAngleStep: 10
   spiralFireRate: 0.05
-  spiralStartDrag: 7
-  spiralEndDrag: 0
+  spiralStartDrag: 15
+  spiralEndDrag: 7
   ringDelay: 0
   minRingRadius: 0.5
   maxRingRadius: 4

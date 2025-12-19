@@ -2,10 +2,7 @@ using UnityEngine;
 
 public class PlayerTriangleOrientation : MonoBehaviour
 {
-    void Start()
-    {
-        
-    }
+    // Simples Script para rotacionar o triângulo do player na direção do mouse
     void Update()
     {
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);

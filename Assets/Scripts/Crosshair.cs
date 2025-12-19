@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Crosshair : MonoBehaviour
 {
+    // Simples script para fazer o crosshair seguir o mouse
     void Awake()
     {
         Cursor.visible = false;
