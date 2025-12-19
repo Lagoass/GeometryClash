@@ -257,7 +257,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -10
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
@@ -643,7 +643,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9159461238205990795, guid: 70133daf33f76bc488e0623d13982712, type: 3}
   m_PrefabInstance: {fileID: 3000773177374819331}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1237887061
+--- !u!114 &1237887068
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -652,12 +652,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 1237887054}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52fa4fa409656724f8742243ea0d9020, type: 3}
+  m_Script: {fileID: 11500000, guid: 4c2914a1f4f33a54585ad3c2f0aa118c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stats: {fileID: 11400000, guid: 25438077236ac1c4ea5f97591a7e0da0, type: 2}
+  stats: {fileID: 11400000, guid: 2ec8f98d33c7850429da3c74c56588a4, type: 2}
+  fireworkPrefab: {fileID: 3364742093017020380, guid: 593800b26ac74b44380306f6cd270ffc, type: 3}
   firePoint: {fileID: 1000195531}
-  bulletPool: {fileID: 78966673}
+  zDeviation: 5
+  waveDelay: 0.85
+  spiralDuration: 3
+  spiralAngleStep: 10
+  spiralFireRate: 0.05
+  spiralStartDrag: 7
+  spiralEndDrag: 0
+  ringDelay: 0
+  minRingRadius: 0.5
+  maxRingRadius: 4
+  ringSpin: 200
+  ringPulseCount: 5
 --- !u!1 &1482891873
 GameObject:
   m_ObjectHideFlags: 0
@@ -752,7 +764,7 @@ Transform:
   m_GameObject: {fileID: 1482891873}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.8270541, y: 0.055626925, z: 0.061393306}
+  m_LocalPosition: {x: 0, y: 10, z: 0}
   m_LocalScale: {x: 0.14, y: 0.14, z: 0.14}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -768,11 +780,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1372043116123715023, guid: 70133daf33f76bc488e0623d13982712, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.86
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1372043116123715023, guid: 70133daf33f76bc488e0623d13982712, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.17
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1372043116123715023, guid: 70133daf33f76bc488e0623d13982712, type: 3}
       propertyPath: m_LocalPosition.z
@@ -806,6 +818,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3387102721059544950, guid: 70133daf33f76bc488e0623d13982712, type: 3}
+      propertyPath: bulletPool
+      value: 
+      objectReference: {fileID: 78966673}
+    - target: {fileID: 3387102721059544950, guid: 70133daf33f76bc488e0623d13982712, type: 3}
+      propertyPath: grenadeStats
+      value: 
+      objectReference: {fileID: 11400000, guid: fe08bb245b7b2454098479d817616616, type: 2}
+    - target: {fileID: 3387102721059544950, guid: 70133daf33f76bc488e0623d13982712, type: 3}
+      propertyPath: grenadePrefab
+      value: 
+      objectReference: {fileID: 3364742093017020380, guid: 593800b26ac74b44380306f6cd270ffc, type: 3}
     - target: {fileID: 4727988869001392500, guid: 70133daf33f76bc488e0623d13982712, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -824,7 +848,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 9159461238205990795, guid: 70133daf33f76bc488e0623d13982712, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1237887061}
+      addedObject: {fileID: 1237887068}
   m_SourcePrefab: {fileID: 100100000, guid: 70133daf33f76bc488e0623d13982712, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

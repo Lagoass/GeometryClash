@@ -2,64 +2,114 @@ using UnityEngine;
 
 public class PlayerShoot : MonoBehaviour
 {
-    [Header("Configurações")]
-    public ProjectileStats stats;
+    [Header("Referências Globais")]
     public Transform firePoint;
+    private Camera mainCam;
+
+    [Header("Arma Principal")]
+    public ProjectileStats stats;
     public ObjectPool bulletPool;
 
+    [Header("Granada")]
+    public GrenadeStats grenadeStats;
+    public GameObject grenadePrefab;
+
     private Stopwatch fireTimer;
-    // Cache da camera para não chamar Camera.main todo frame (Performance)
-    private Camera _mainCam; 
+    private Stopwatch grenadeTimer;
 
     void Awake()
     {
         fireTimer = new Stopwatch();
         fireTimer.Restart();
-        _mainCam = Camera.main;
+
+        grenadeTimer = new Stopwatch();
+        grenadeTimer.Restart();
+
+        mainCam = Camera.main;
     }
 
     void Update()
     {
-        // Se for "Delay", use apenas 'stats.rateOfFire'. Se for "Tiros/segundo", use '1f / stats.rateOfFire'
-        if (Input.GetMouseButton(0) && fireTimer.ElapsedTimeSec() >= (stats.rateOfFire))
+        HandleShooting();
+        HandleGrenade();
+        HandleDebug();
+    }
+
+    void HandleShooting()
+    {
+        if (Input.GetMouseButton(0) && fireTimer.ElapsedTimeSec() >= stats.rateOfFire)
         {
-            Shoot();
+            ShootBullet();
             fireTimer.Restart();
         }
     }
 
-    void Shoot()
+    void HandleGrenade()
     {
-        // 1. Calcula a mira base APENAS UMA VEZ (Otimização)
-        Vector3 mousePos = _mainCam.ScreenToWorldPoint(Input.mousePosition);
-        mousePos.z = 0;
-        Vector3 baseDirection = (mousePos - firePoint.position).normalized;
+        if (Input.GetMouseButtonDown(1) && grenadeTimer.ElapsedTimeSec() >= grenadeStats.cooldown)
+        {
+            ThrowGrenade();
+            grenadeTimer.Restart();
+        }
+    }
 
-        // 2. Loop baseado no Amount (Quantidade de projéteis)
-        // Assumindo que stats.amount seja um numero inteiro (int)
+    void HandleDebug()
+    {
+        if (Input.GetKeyDown(KeyCode.Keypad0))
+        {
+            grenadeStats.amount++;
+            Debug.Log($"Granadas: {grenadeStats.amount}");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Keypad9))
+        {
+            grenadeStats.amount = Mathf.Max(1, grenadeStats.amount - 1);
+            Debug.Log($"Granadas: {grenadeStats.amount}");
+        }
+    }
+
+    void ShootBullet()
+    {
+        Vector2 direction = GetBaseDirection();
+
         for (int i = 0; i < stats.amount; i++)
         {
-            GameObject bulletObj = bulletPool.RequestObjectFromPool();
-            bulletObj.transform.position = firePoint.position;
+            GameObject bullet = bulletPool.RequestObjectFromPool();
+            bullet.transform.position = firePoint.position;
 
-            // 3. O Deviation tem que ser calculado PARA CADA BALA individualmente
-            // Se ficasse fora do loop, todas as balas sairiam coladas na mesma direção.
-            float currentDeviation = Random.Range(-stats.deviation, stats.deviation);
+            float deviation = Random.Range(-stats.deviation, stats.deviation);
+            Vector2 finalDir = Quaternion.Euler(0, 0, deviation) * direction;
 
-            Quaternion rotationOffset = Quaternion.Euler(0, 0, currentDeviation);
-            Vector2 finalDirection = rotationOffset * baseDirection;
-
-            Projectile projectileScript = bulletObj.GetComponent<Projectile>();
-            
-            if (projectileScript != null)
+            if (bullet.TryGetComponent(out Projectile p))
             {
-                float range = 20f; 
-                projectileScript.Initialize(finalDirection, stats.speed, stats.damage, range, bulletPool);
-            }
-            else
-            {
-                Debug.LogError("ERRO: O objeto da Pool não tem o script 'Projectile'!");
+                p.Initialize(finalDir, stats.speed, stats.damage, 20f, bulletPool);
             }
         }
+    }
+
+    void ThrowGrenade()
+    {
+        Vector2 baseDirection = GetBaseDirection();
+        float angleStep = 360f / Mathf.Max(1, grenadeStats.amount);
+
+        for (int i = 0; i < grenadeStats.amount; i++)
+        {
+            GameObject grenadeObj = Instantiate(grenadePrefab, firePoint.position, Quaternion.identity);
+
+            float angleOffset = angleStep * i;
+            Vector2 finalDir = Quaternion.Euler(0, 0, angleOffset) * baseDirection;
+
+            if (grenadeObj.TryGetComponent(out Grenade g))
+            {
+                g.Initialize(finalDir, grenadeStats);
+            }
+        }
+    }
+
+    Vector2 GetBaseDirection()
+    {
+        Vector3 mousePos = mainCam.ScreenToWorldPoint(Input.mousePosition);
+        mousePos.z = 0;
+        return (mousePos - firePoint.position).normalized;
     }
 }

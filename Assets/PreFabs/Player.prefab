@@ -188,9 +188,10 @@ GameObject:
   - component: {fileID: 2923011296324502718}
   - component: {fileID: 4707040650435596936}
   - component: {fileID: 8416985845114821524}
+  - component: {fileID: 3387102721059544950}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -235,7 +236,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 18b931344f8293f41b2c566dfb7b3d77, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -369,3 +370,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dae7361afb6b02741bbda80f26b76160, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3387102721059544950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9159461238205990795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52fa4fa409656724f8742243ea0d9020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stats: {fileID: 11400000, guid: 25438077236ac1c4ea5f97591a7e0da0, type: 2}
+  bulletPool: {fileID: 0}
+  firePoint: {fileID: 3012300575341977440}
+  grenadeStats: {fileID: 0}
+  grenadePrefab: {fileID: 0}
