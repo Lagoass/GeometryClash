@@ -1,4 +1,4 @@
-# ⚠️ 404: Geometry Not Found
+# ⚠️ 404: Geometry Not Found ⚠️
 
 The shapes are currently arguing about who gets to be the Main Character.
 
